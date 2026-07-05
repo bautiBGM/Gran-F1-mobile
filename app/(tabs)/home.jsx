@@ -5,7 +5,7 @@ import { ListaCircuitos } from '../../components/ListaCircuitos';
 
 
 export default function home(){
-    // const {user} = useAuth()
+    // const {usuario} = useAuth()
 
 
   return (

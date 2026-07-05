@@ -8,14 +8,14 @@ export const ListaConstructores = () => {
 
 const [constructores, setConstructores] = useState([]);
 
-const { user } = useAuth();
+const { usuario } = useAuth();
 
 const llamarApiConstructores = async () => {
 
     try {
 
     const response = await fetch(
-        "http://192.168.0.22:3000/app/constructors/"
+        "http://192.168.0.3:3000/app/constructores/"
     );
 
     const data = await response.json();
@@ -34,25 +34,25 @@ useEffect(() => {
 const buscarTeam = async () => {
 
     const response = await fetch(
-    `http://192.168.0.22:3000/app/team/${user.id}`)
+    `http://192.168.0.3:3000/app/equipo/${usuario.id}`)
 
     const data = await response.json();
 
-    return data.team;
+    return data.equipo;
 }
 
 const agregarConstructor = async (constructorId) => {
 
     console.log("constructorId:", constructorId);
 
-    const team = await buscarTeam();
+    const equipo = await buscarTeam();
 
-    if(team.constructorId === constructorId){
+    if(equipo.constructorId === constructorId){
     console.log("constructor ya agregado");
     return;
     }
 
-    const response = await fetch(`http://192.168.0.22:3000/app/team/${user.id}`,
+    const response = await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`,
     {
         method: "PUT",
         headers: {

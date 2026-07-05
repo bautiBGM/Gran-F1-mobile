@@ -9,7 +9,7 @@ export const useAuth = () => useContext(AuthContext)
 
 export function AuthProvider({children}){
 
-    const [user,setUser] = useState(null)
+    const [usuario,setUser] = useState(null)
     const [error, setError] = useState(null)
     const [loading, setLoading] = useState(true)
 
@@ -18,7 +18,7 @@ export function AuthProvider({children}){
     useEffect(() => {
 
         const cargarSesion = async () => {
-            const storage = await AsyncStorage.getItem("user")
+            const storage = await AsyncStorage.getItem("usuario")
             if(storage){
                 setUser(JSON.parse(storage))
                 
@@ -34,14 +34,14 @@ export function AuthProvider({children}){
     }, [])
     
 
-    const login = async (mail, pass) => {
+    const login = async (mail, password) => {
         // primera validacion 
-    if(!mail || !pass){
+    if(!mail || !password){
         setError("faltan datos")
         return
         }
 
-        const response = await fetch("http://192.168.0.22:3000/app/users/login", 
+        const response = await fetch("http://192.168.0.3:3000/app/usuarios/login", 
             {
             method: "POST",
             // le avisa al backend que el body es json
@@ -51,12 +51,12 @@ export function AuthProvider({children}){
             // datos enviados al backend convirtiendolos a json 
             body: JSON.stringify({
             mail,
-            pass
+            password
                 })
             })
             const data = await response.json()
 
-            console.log("data", data);
+            
             
             
             //segunda validacion, el usuario no esta logeado
@@ -67,7 +67,7 @@ export function AuthProvider({children}){
 
         // para mantener la persistencia del login del usuario hasta que quiera desloguearse
         try {
-            await AsyncStorage.setItem("user", JSON.stringify(data.user))
+            await AsyncStorage.setItem("usuario", JSON.stringify(data.usuario))
             
         } catch (error) {
             console.log("error ", error);
@@ -75,7 +75,7 @@ export function AuthProvider({children}){
         }
 
         //seteamos los datos que devuelve el response.json
-        setUser(data.user)
+        setUser(data.usuario)
         
         setError('')
         //dirigimos al usuario a la vista del home
@@ -84,12 +84,14 @@ export function AuthProvider({children}){
 
     const register = async (email, password, usuario) => {
 
+        
+
         if(!email || !password || !usuario){
             setError("faltan datos")
         return
         }
 
-        const response = await fetch("http://192.168.0.22:3000/app/users/register", 
+        const response = await fetch("http://192.168.0.3:3000/app/usuarios/register", 
             {
             method: "POST",
             // le avisa al backend que el body es json
@@ -99,16 +101,16 @@ export function AuthProvider({children}){
             // datos enviados al backend convirtiendolos a json 
             body: JSON.stringify({
             mail: email,
-            pass: password,
+            password: password,
             name: usuario
                 })
             })
         const data = await response.json()
 
-        console.log("data", data);
+        
 
         try {
-            await AsyncStorage.setItem("user", JSON.stringify(data.user))
+            await AsyncStorage.setItem("usuario", JSON.stringify(data.usuario))
             
         } catch (error) {
             console.log("error ", error);
@@ -116,7 +118,7 @@ export function AuthProvider({children}){
         }
 
         //seteamos los datos que devuelve el response.json
-        setUser(data.user)
+        setUser(data.usuario)
         
         setError('')
         //dirigimos al usuario a la vista del home
@@ -126,12 +128,12 @@ export function AuthProvider({children}){
 
     const cambiarProfilePic = async (uri) => {
 
-        const userModificado = {...user, profile_pic: uri}
+        const userModificado = {...usuario, profile_pic: uri}
 
-        await AsyncStorage.setItem("user",JSON.stringify(userModificado))
+        await AsyncStorage.setItem("usuario",JSON.stringify(userModificado))
         setUser(userModificado)
 
-            const response = await fetch(`http://192.168.0.22:3000/app/users/${user.id}`, 
+            const response = await fetch(`http://192.168.0.3:3000/app/usuarios/${usuario.id}`, 
             {
             method: "PUT",
             // le avisa al backend que el body es json
@@ -148,7 +150,7 @@ export function AuthProvider({children}){
 
     const logout = () => {
         setUser(null)
-        AsyncStorage.removeItem("user")
+        AsyncStorage.removeItem("usuario")
         router.replace("/(auth)/login")
     }
 
@@ -168,7 +170,7 @@ export function AuthProvider({children}){
     const eliminarCuenta = async () => {
 
     const response = await fetch(
-        `http://192.168.0.22:3000/app/users/${user.id}`,
+        `http://192.168.0.3:3000/app/usuarios/${usuario.id}`,
         {
             method: "DELETE"
         })
@@ -180,7 +182,7 @@ export function AuthProvider({children}){
 
 
     return(
-        <AuthContext.Provider value={{user, login, register, logout, error, loading, cambiarProfilePic, confirmarEliminarCuenta}}>
+        <AuthContext.Provider value={{usuario, login, register, logout, error, loading, cambiarProfilePic, confirmarEliminarCuenta}}>
             {children}
         </AuthContext.Provider>
     )

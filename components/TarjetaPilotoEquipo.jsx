@@ -3,6 +3,8 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function TarjetaPilotoEquipo({piloto,eliminarPiloto}){
 
+    
+
     return(
 <View style={styles.card}>
     <Text style={styles.titulo}>Piloto</Text>

@@ -5,7 +5,7 @@ import * as ImagePicker from 'expo-image-picker'
 
 export default function profile() {
 
-    const{user, logout, cambiarProfilePic, confirmarEliminarCuenta} = useAuth()
+    const{usuario, logout, cambiarProfilePic, confirmarEliminarCuenta} = useAuth()
 
     const cambiarImagen =  () => {
       Alert.alert("Cambiar imagen", "elegi de donde queres subir la foto",
@@ -54,7 +54,7 @@ export default function profile() {
 
     }
 
-    if(!user) return null
+    if(!usuario) return null
   return (
         <View style={styles.container}>
           <Text style={styles.titulo}>Mi perfil</Text>  
@@ -64,13 +64,13 @@ export default function profile() {
 
             <View style={styles.cardPerfil}>
               <View style= {styles.avatarWrapper}>
-                <Image source={{uri: user.profile_pic}} style={styles.avatar}/>
+                <Image source={{uri: usuario.profile_pic}} style={styles.avatar}/>
                 <TouchableOpacity style={styles.botonEditar} onPress={cambiarImagen}>
                   <Text style={styles.botonTexto}>Editar foto</Text>
                 </TouchableOpacity>
               </View>
-                <Text style={styles.nombre}> {user.name}</Text>
-                <Text style = {styles.email}>Email: {user.mail}</Text>
+                <Text style={styles.nombre}> {usuario.name}</Text>
+                <Text style = {styles.email}>Email: {usuario.mail}</Text>
                 <TouchableOpacity style = {styles.botonLogout} onPress={() => logout()}>
                     <Text style = {styles.botonTexto}>cerrar sesion</Text>
                 </TouchableOpacity>

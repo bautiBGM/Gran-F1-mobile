@@ -7,13 +7,13 @@ import { router } from "expo-router";
 
 export const ListaPiloto = () => {
     const [pilotos, setPilotos] = useState([]);
-    const {user} = useAuth()
+    const {usuario} = useAuth()
 
     const llamarApiPilotos = async () => {
     try {
-        const response = await fetch("http://192.168.0.22:3000/app/drivers/drivers");
+        const response = await fetch("http://192.168.0.3:3000/app/pilotos/");
 
-    const datosPiloto = await response.json();
+    const datosPiloto = await response.json(); 
     setPilotos(datosPiloto);
 
     } catch (error) {
@@ -27,28 +27,28 @@ export const ListaPiloto = () => {
 
 
   const buscarTeam = async() => {
-    const response = await fetch(`http://192.168.0.22:3000/app/team/${user.id}`)
+    const response = await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`)
     const data = await response.json()
-    return data.team
+    return data.equipo
   }
 
 
   const agregarPiloto = async(driverId) => {
 
-    const team = await buscarTeam()
-    console.log("driverId:", driverId)
+    const equipo = await buscarTeam()
+    
 
     if(
-      team.pilot1Id === driverId ||
-      team.pilot2Id === driverId
+      equipo.pilot1Id === driverId ||
+      equipo.pilot2Id === driverId
     )
     {
       console.log("piloto ya agregado")
       return
     }
 
-    if(team.pilot1Id === null){
-      await fetch(`http://192.168.0.22:3000/app/team/${user.id}`, 
+    if(equipo.pilot1Id === null){
+      await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
         {
           method: "PUT",
           headers: {
@@ -59,11 +59,13 @@ export const ListaPiloto = () => {
           })
         }
       )
+      
+      
       router.back()
       return
     }
-    if(team.pilot2Id === null){
-      await fetch(`http://192.168.0.22:3000/app/team/${user.id}`, 
+    if(equipo.pilot2Id === null){
+      await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
         {
           method: "PUT",
           headers: {
@@ -85,10 +87,10 @@ export const ListaPiloto = () => {
 
   // const eliminarPiloto = async (driverId) => {
 
-  //   const team = await buscarTeam()
+  //   const equipo = await buscarTeam()
 
-  //   if(team.pilot1Id === driverId){
-  //     await fetch(`http://192.168.0.22:3000/app/team/${user.id}`, 
+  //   if(equipo.pilot1Id === driverId){
+  //     await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
   //       {
   //         method: "PUT",
   //         headers: {
@@ -101,8 +103,8 @@ export const ListaPiloto = () => {
   //     )
   //     return
   //   }
-  //   if(team.pilot2Id === driverId){
-  //     await fetch(`http://192.168.0.22:3000/app/team/${user.id}`, 
+  //   if(equipo.pilot2Id === driverId){
+  //     await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
   //       {
   //         method: "PUT",
   //         headers: {
@@ -118,7 +120,6 @@ export const ListaPiloto = () => {
   //   console.log("piloto no encontrado en el equipo")
   // }
 
-  
   return (
     <ScrollView>
       <View
@@ -129,7 +130,7 @@ export const ListaPiloto = () => {
       >
         {pilotos.map((piloto) => (
           <TarjetaPiloto
-            key={piloto.driverId}
+            key={piloto.pilotoId}
             piloto={piloto}
             agregarPiloto={agregarPiloto}
             // eliminarPiloto={eliminarPiloto}

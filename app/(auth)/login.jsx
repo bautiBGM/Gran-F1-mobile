@@ -7,14 +7,14 @@ export default function App() {
 
   const [email, setEmail] = useState('')
   
-  const [usuario, setUsuario] = useState('')
+  const [user, setUsuario] = useState('')
   const [password, setPassword] = useState('')
 
   const [esRegister, setEsRegister] = useState(false)
   const toggleSwitch = () => setEsRegister(previousState => !previousState)
   
 
-  const {user, login, error,loading, register} = useAuth()
+  const {usuario, login, error,loading, register} = useAuth()
 
     if(loading){
 
@@ -26,7 +26,7 @@ export default function App() {
     const hanldeButton = () => {
       
       if(esRegister){
-        register(email, password, usuario)
+        register(email, password, user)
       }else{
         login(email,password)
       }
@@ -50,7 +50,7 @@ export default function App() {
       placeholder='Usuario'
       placeholderTextColor={"#888"}
       keyboardType='Usuario'
-      value={usuario}
+      value={user}
       onChangeText={setUsuario}
       />
         )

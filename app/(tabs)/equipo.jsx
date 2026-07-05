@@ -8,34 +8,34 @@ import  TarjetaConstructorEquipo  from '../../components/TarjetaConstructorEquip
 import { router } from 'expo-router';
 
 
-export default function team(){
-    const { user } = useAuth()
+export default function equipo(){
+    const { usuario } = useAuth()
 
-    const [team, setTeam] = useState(null)
+    const [equipo, setEquipo] = useState(null)
 
     const buscarTeam = async () => {
 
-    if(!user) return
-    const response = await fetch(`http://192.168.0.22:3000/app/team/${user.id}`)
+    if(!usuario) return
+    const response = await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`)
     const data = await response.json()
 
-    setTeam(data.team)
+setEquipo(data.equipo);
 }
 
 //Se ejecuta cada vez que la pantalla recibe el foco.
 useFocusEffect(
     useCallback(() => {
-        if(user){
+        if(usuario){
             buscarTeam()
         }
-    }, [])
+    }, [usuario])
 )
 
 
 const eliminarPiloto = async (driverId) => {
 
-    if(team.pilot1Id === driverId){
-    await fetch(`http://192.168.0.22:3000/app/team/${user.id}`, 
+    if(equipo.pilot1Id === driverId){
+    await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
         {
         method: "PUT",
         headers: {
@@ -49,8 +49,8 @@ const eliminarPiloto = async (driverId) => {
     await buscarTeam()
     return
     }
-    if(team.pilot2Id === driverId){
-    await fetch(`http://192.168.0.22:3000/app/team/${user.id}`, 
+    if(equipo.pilot2Id === driverId){
+    await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
         {
         method: "PUT",
         headers: {
@@ -70,10 +70,10 @@ const eliminarPiloto = async (driverId) => {
 const eliminarConstructor = async (constructorId) => {
 
     
-    if(team.constructorId === constructorId){
+    if(equipo.constructorId === constructorId){
 
     await fetch(
-        `http://192.168.0.22:3000/app/team/${user.id}`,
+        `http://192.168.0.3:3000/app/equipo/${usuario.id}`,
         {
         method: "PUT",
         headers: {
@@ -106,7 +106,7 @@ return(
         <View style={styles.tituloContainer}>
             <Text style={styles.titulo}>Tu equipo</Text>
 
-            <Text style={styles.presupuesto}>Presupuesto: {team?.budget}</Text>
+            <Text style={styles.presupuesto}>Presupuesto: {equipo?.budget}</Text>
         </View>
         <Text style={styles.subtitulo}>Gestiona tus pilotos y constructor</Text>
         
@@ -121,22 +121,22 @@ return(
         </View>
 
         <ScrollView style={{flex:1}} contentContainerStyle={{alignItems: "center",paddingBottom: 20}}>
-        {team?.pilot1 && (
+        {equipo?.pilot1 && (
             <TarjetaPilotoEquipo
-                piloto={team.pilot1}
+                piloto={equipo.pilot1}
                 eliminarPiloto={eliminarPiloto}
             />
         )}
 
-        {team?.pilot2 && (
+        {equipo?.pilot2 && (
             <TarjetaPilotoEquipo
-                piloto={team.pilot2}
+                piloto={equipo.pilot2}
                 eliminarPiloto={eliminarPiloto}
             />
         )}
-        {team?.equipo &&(
+        {equipo?.team &&(
             <TarjetaConstructorEquipo 
-                equipo={team.equipo}
+                equipo={equipo.team}
                 eliminarConstructor={eliminarConstructor}
             />
         )}
