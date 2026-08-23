@@ -3,6 +3,7 @@ import { View, ScrollView } from "react-native";
 import { TarjetaPiloto } from "./TarjetaPiloto";
 import {useAuth} from "../context/AuthContext"
 import { router } from "expo-router";
+import { API_URL } from "../config/config";
 // import { imagenesPilotos } from "../../image/imagenesPilotos";
 
 export const ListaPiloto = () => {
@@ -11,7 +12,7 @@ export const ListaPiloto = () => {
 
     const llamarApiPilotos = async () => {
     try {
-        const response = await fetch("http://192.168.0.3:3000/app/pilotos/");
+        const response = await fetch(`http://${API_URL}:3000/app/pilotos/`);
 
     const datosPiloto = await response.json(); 
     setPilotos(datosPiloto);
@@ -27,7 +28,7 @@ export const ListaPiloto = () => {
 
 
   const buscarTeam = async() => {
-    const response = await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`)
+    const response = await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`)
     const data = await response.json()
     return data.equipo
   }
@@ -48,7 +49,7 @@ export const ListaPiloto = () => {
     }
 
     if(equipo.pilot1Id === null){
-      await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
+      await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`, 
         {
           method: "PUT",
           headers: {
@@ -65,7 +66,7 @@ export const ListaPiloto = () => {
       return
     }
     if(equipo.pilot2Id === null){
-      await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
+      await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`, 
         {
           method: "PUT",
           headers: {
@@ -90,7 +91,7 @@ export const ListaPiloto = () => {
   //   const equipo = await buscarTeam()
 
   //   if(equipo.pilot1Id === driverId){
-  //     await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
+  //     await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`, 
   //       {
   //         method: "PUT",
   //         headers: {
@@ -104,7 +105,7 @@ export const ListaPiloto = () => {
   //     return
   //   }
   //   if(equipo.pilot2Id === driverId){
-  //     await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
+  //     await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`, 
   //       {
   //         method: "PUT",
   //         headers: {

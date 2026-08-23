@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { createContext, useContext, useEffect, useState } from "react";
 import { Alert } from "react-native";
+import {API_URL} from "../config/config.js"
 
 const AuthContext = createContext()
 
@@ -41,7 +42,7 @@ export function AuthProvider({children}){
         return
         }
 
-        const response = await fetch("http://192.168.0.3:3000/app/usuarios/login", 
+        const response = await fetch(`http://${API_URL}:3000/app/usuarios/login`, 
             {
             method: "POST",
             // le avisa al backend que el body es json
@@ -91,7 +92,7 @@ export function AuthProvider({children}){
         return
         }
 
-        const response = await fetch("http://192.168.0.3:3000/app/usuarios/register", 
+        const response = await fetch(`http://${API_URL}:3000/app/usuarios/register`, 
             {
             method: "POST",
             // le avisa al backend que el body es json
@@ -133,7 +134,7 @@ export function AuthProvider({children}){
         await AsyncStorage.setItem("usuario",JSON.stringify(userModificado))
         setUser(userModificado)
 
-            const response = await fetch(`http://192.168.0.3:3000/app/usuarios/${usuario.id}`, 
+            const response = await fetch(`http://${API_URL}:3000/app/usuarios/${usuario.id}`, 
             {
             method: "PUT",
             // le avisa al backend que el body es json
@@ -170,7 +171,7 @@ export function AuthProvider({children}){
     const eliminarCuenta = async () => {
 
     const response = await fetch(
-        `http://192.168.0.3:3000/app/usuarios/${usuario.id}`,
+        `http://${API_URL}:3000/app/usuarios/${usuario.id}`,
         {
             method: "DELETE"
         })

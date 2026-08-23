@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { useAuth } from '../../context/AuthContext';
 import  TarjetaPilotoEquipo  from '../../components/TarjetaPilotoEquipo'
 import  TarjetaConstructorEquipo  from '../../components/TarjetaConstructorEquipo'
+import { API_URL } from '../../config/config';
 
 import { router } from 'expo-router';
 
@@ -16,7 +17,7 @@ export default function equipo(){
     const buscarTeam = async () => {
 
     if(!usuario) return
-    const response = await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`)
+    const response = await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`)
     const data = await response.json()
 
 setEquipo(data.equipo);
@@ -35,7 +36,7 @@ useFocusEffect(
 const eliminarPiloto = async (driverId) => {
 
     if(equipo.pilot1Id === driverId){
-    await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
+    await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`, 
         {
         method: "PUT",
         headers: {
@@ -50,7 +51,7 @@ const eliminarPiloto = async (driverId) => {
     return
     }
     if(equipo.pilot2Id === driverId){
-    await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`, 
+    await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`, 
         {
         method: "PUT",
         headers: {
@@ -73,7 +74,7 @@ const eliminarConstructor = async (constructorId) => {
     if(equipo.constructorId === constructorId){
 
     await fetch(
-        `http://192.168.0.3:3000/app/equipo/${usuario.id}`,
+        `http://${API_URL}:3000/app/equipo/${usuario.id}`,
         {
         method: "PUT",
         headers: {

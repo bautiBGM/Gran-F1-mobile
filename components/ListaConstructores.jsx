@@ -3,6 +3,7 @@ import { View, ScrollView } from "react-native";
 import { TarjetaConstructor } from "./TarjetaConstructores";
 import { useAuth } from "../context/AuthContext";
 import { router } from "expo-router";
+import { API_URL } from "../config/config";
 
 export const ListaConstructores = () => {
 
@@ -15,7 +16,7 @@ const llamarApiConstructores = async () => {
     try {
 
     const response = await fetch(
-        "http://192.168.0.3:3000/app/constructores/"
+        `http://${API_URL}:3000/app/constructores/`
     );
 
     const data = await response.json();
@@ -34,7 +35,7 @@ useEffect(() => {
 const buscarTeam = async () => {
 
     const response = await fetch(
-    `http://192.168.0.3:3000/app/equipo/${usuario.id}`)
+    `http://${API_URL}:3000/app/equipo/${usuario.id}`)
 
     const data = await response.json();
 
@@ -52,7 +53,7 @@ const agregarConstructor = async (constructorId) => {
     return;
     }
 
-    const response = await fetch(`http://192.168.0.3:3000/app/equipo/${usuario.id}`,
+    const response = await fetch(`http://${API_URL}:3000/app/equipo/${usuario.id}`,
     {
         method: "PUT",
         headers: {
