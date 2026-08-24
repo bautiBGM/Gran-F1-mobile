@@ -81,7 +81,7 @@ export default function torneo(){
 
             Alert.alert("¡Listo!", "Te uniste al torneo correctamente")
             await buscarMisTorneos()
-            await buscarTorneosDisponibles()
+            cambiarVista(false)
         } catch (error) {
             console.log(error)
             Alert.alert("Error", "No se pudo conectar con el servidor")
