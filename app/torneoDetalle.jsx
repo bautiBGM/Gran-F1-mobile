@@ -53,8 +53,8 @@ export default function torneoDetalle(){
             <Text style={styles.titulo}>{torneo?.name}</Text>
             <Text style={styles.descripcion}>{torneo?.description}</Text>
             <Text style={styles.detalle}>Creado por: {torneo?.creador?.name}</Text>
-            <Text style={styles.detalle}>Máx. jugadores: {torneo?.maxJugadores}</Text>
 
+            <Text style={styles.detalle}>Máx. jugadores: {torneo?.maxJugadores ?? "sin limite"}</Text>
             <Text style={styles.subtitulo}>Tabla de posiciones</Text>
 
             <ScrollView style={{flex:1, width: "100%"}} contentContainerStyle={{alignItems: "center", paddingBottom: 20}}>
