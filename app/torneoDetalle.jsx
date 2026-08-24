@@ -53,7 +53,7 @@ export default function torneoDetalle(){
             <Text style={styles.titulo}>{torneo?.name}</Text>
             <Text style={styles.descripcion}>{torneo?.description}</Text>
             <Text style={styles.detalle}>Creado por: {torneo?.creador?.name}</Text>
-            <Text style={styles.detalle}>Máx. jugadores: {torneo?.maxJugadors}</Text>
+            <Text style={styles.detalle}>Máx. jugadores: {torneo?.maxJugadores}</Text>
 
             <Text style={styles.subtitulo}>Tabla de posiciones</Text>
 

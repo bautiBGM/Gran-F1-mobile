@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import { useFocusEffect } from "@react-navigation/native";
-import { Modal, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Modal, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
 import { API_URL } from '../../config/config';
 import { router } from 'expo-router';
@@ -16,7 +16,7 @@ export default function torneo(){
 
     const [modalVisible, setModalVisible] = useState(false)
     const [name, setName] = useState('')
-    const [maxJugadors, setMaxJugadors] = useState('')
+    const [maxJugadores, setMaxJugadores] = useState('')
     const [description, setDescription] = useState('')
     const [error, setError] = useState('')
 
@@ -75,21 +75,25 @@ export default function torneo(){
             const data = await response.json()
 
             if(!data.success){
-                console.log("error al unirse:", data.message)
+                Alert.alert("No se pudo unir", data.message)
                 return
             }
 
+            Alert.alert("¡Listo!", "Te uniste al torneo correctamente")
             await buscarMisTorneos()
             await buscarTorneosDisponibles()
         } catch (error) {
             console.log(error)
+            Alert.alert("Error", "No se pudo conectar con el servidor")
         }
     }
 
     const crearTorneo = async () => {
         setError('')
 
-        if(!name || !maxJugadors || !description){
+        const maxJugadoresValue = maxJugadores === '' ? null : parseInt(maxJugadores, 10);
+
+        if(!name || !description){
             setError("faltan datos")
             return
         }
@@ -100,7 +104,7 @@ export default function torneo(){
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     name,
-                    maxJugadors: parseInt(maxJugadors, 10),
+                    maxJugadores: maxJugadoresValue,
                     description
                 })
             })
@@ -112,7 +116,7 @@ export default function torneo(){
             }
 
             setName('')
-            setMaxJugadors('')
+            setMaxJugadores('')
             setDescription('')
             setModalVisible(false)
             await buscarMisTorneos()
@@ -155,7 +159,7 @@ export default function torneo(){
                             <TouchableOpacity key={`creado-${t.id}`} style={styles.tarjeta} onPress={() => router.push({ pathname: "/torneoDetalle", params: { id: t.id } })}>
                                 <Text style={styles.nombreTorneo}>{t.name}</Text>
                                 <Text style={styles.descripcionTorneo}>{t.description}</Text>
-                                <Text style={styles.detalleTorneo}>Máx. jugadores: {t.maxJugadors}</Text>
+                                <Text style={styles.detalleTorneo}>Máx. jugadores: {t.maxJugadores ?? "sin limite"}</Text>
                             </TouchableOpacity>
                         ))}
 
@@ -180,7 +184,7 @@ export default function torneo(){
                             <View key={t.id} style={styles.tarjeta}>
                                 <Text style={styles.nombreTorneo}>{t.name}</Text>
                                 <Text style={styles.descripcionTorneo}>{t.description}</Text>
-                                <Text style={styles.detalleTorneo}>Máx. jugadores: {t.maxJugadors}</Text>
+                                <Text style={styles.detalleTorneo}>Máx. jugadores: {t.maxJugadores ?? "sin limite"}</Text>
                                 <TouchableOpacity style={styles.botonUnirse} onPress={() => unirseATorneo(t.id)}>
                                     <Text style={styles.textoBoton}>Unirme</Text>
                                 </TouchableOpacity>
@@ -207,8 +211,8 @@ export default function torneo(){
                             style={styles.input}
                             placeholder="Máximo de jugadores"
                             placeholderTextColor={"#888"}
-                            value={maxJugadors}
-                            onChangeText={setMaxJugadors}
+                            value={maxJugadores}
+                            onChangeText={setMaxJugadores}
                             keyboardType="numeric"
                         />
 
